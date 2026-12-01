@@ -1,7 +1,6 @@
-from django.urls import path
+from rest_framework.routers import SimpleRouter
+from .views import LeitoresViewSet
 
-from .views import listar_leitores
-
-urlpatterns = [
-    path('leitores/', listar_leitores),
-]
+router = SimpleRouter()
+router.register('leitores', LeitoresViewSet)
+urlpatterns = router.urls

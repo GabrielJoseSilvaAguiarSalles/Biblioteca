@@ -1,7 +1,7 @@
-from django.urls import path
+from rest_framework.routers import SimpleRouter
+from .views import EmprestimosViewSet
 
-from .views import listar_emprestimos
+router = SimpleRouter()
+router.register('emprestimos', EmprestimosViewSet)
 
-urlpatterns = [
-    path('emprestimos/', listar_emprestimos),
-]
+urlpatterns = router.urls
